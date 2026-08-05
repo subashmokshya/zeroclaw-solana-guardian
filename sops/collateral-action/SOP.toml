@@ -1,0 +1,11 @@
+[sop]
+name = "collateral-action"
+description = "Human-approved response to a guardian alert. Pauses at a checkpoint before any state change so a prompt-injected instruction can never move funds unattended."
+version = "1.0.0"
+max_concurrent = 1
+admission_policy = "hold"
+max_pending_approvals = 4
+
+# Fired by the agent (sop_execute) when the operator replies "act" to an alert.
+[[triggers]]
+type = "manual"
